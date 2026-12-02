@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Nombre del Estudio Jurídico]</title>
+  <style>
+    :root {
+      --azul-oscuro: #0b2341;
+      --azul: #163a5f;
+      --azul-claro: #1e4f82;
+      --dorado: #c9a227;
+      --dorado-claro: #e3c45a;
+      --fondo: #f5f7fa;
+      --blanco: #ffffff;
+      --texto: #243447;
+      --suave: #5d6d7e;
+      --borde: #dde5ee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+
+    .barra-superior {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+      padding: 10px 20px;
+      text-align: center;
+      border-bottom: 3px solid var(--dorado);
+    }
+
+    .barra-superior span {
+      display: inline-block;
+      margin: 2px 12px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul) 100%);
+      color: var(--blanco);
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 72px;
+      height: 72px;
+      border: 2px solid var(--dorado);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: var(--dorado);
+      margin-bottom: 20px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dorado-claro);
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .linea-dorada {
+      width: 80px;
+      height: 3px;
+      background: var(--dorado);
+      margin: 24px auto 0;
+    }
+
+    .contenedor {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .seccion-blanca {
+      background: var(--blanco);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: var(--azul-oscuro);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      text-align: center;
+      color: var(--suave);
+      font-family: Arial, Helvetica, sans-serif;
+      margin-bottom: 36px;
+    }
+
+    .linea-titulo {
+      width: 60px;
+      height: 3px;
+      background: var(--dorado);
+      margin: 0 auto 36px;
+    }
+
+    .presentacion {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.08rem;
+      color: #37475a;
+    }
+
+    .presentacion p + p { margin-top: 16px; }
+
+    .areas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .area {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--dorado);
+      padding: 28px 24px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(11, 35, 65, 0.04);
+    }
+
+    .area h3 {
+      font-size: 1.15rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+      font-weight: normal;
+    }
+
+    .area p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--suave);
+    }
+
+    .bloque-contacto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .contacto-item {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      padding: 24px;
+      text-align: center;
+      border-radius: 4px;
+    }
+
+    .contacto-item .etiqueta {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--dorado);
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .contacto-item p {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--texto);
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      text-align: center;
+      padding: 56px 20px;
+    }
+
+    .cta h2 { color: var(--blanco); margin-bottom: 12px; }
+    .cta p {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #d7e3ef;
+      margin-bottom: 24px;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--dorado);
+      color: var(--azul-oscuro);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .boton:hover { background: var(--dorado-claro); }
+
+    footer {
+      background: #081a30;
+      color: #c5d1dc;
+      text-align: center;
+      padding: 24px 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--dorado-claro); }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      header { padding: 48px 20px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="barra-superior">
+    <span>📞 [Teléfono]</span>
+    <span>✉️ [email@estudiojuridico.com]</span>
+    <span>📍 [Dirección, Ciudad, Provincia]</span>
+  </div>
+
+  <header>
+    <div class="logo">⚖</div>
+    <h1>[Nombre del Estudio Jurídico]</h1>
+    <p>Asesoramiento legal con compromiso y profesionalismo</p>
+    <div class="linea-dorada"></div>
+  </header>
+
+  <section>
+    <div class="contenedor">
+      <h2>Quiénes Somos</h2>
+      <div class="linea-titulo"></div>
+      <div class="presentacion">
+        <p>
+          En <strong>[Nombre del Estudio Jurídico]</strong> brindamos asesoramiento legal
+          integral, con un trato cercano, transparente y profesional. Nuestro compromiso es
+          acompañar a cada cliente con responsabilidad, confidencialidad y dedicación.
+        </p>
+        <p>
+          [Agregá acá una breve descripción del estudio: años de trayectoria, valores,
+          enfoque de trabajo o qué los diferencia.]
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-blanca">
+    <div class="contenedor">
+      <h2>Áreas de Práctica</h2>
+      <p class="subtitulo">Soluciones jurídicas adaptadas a cada necesidad</p>
+      <div class="areas">
+        <div class="area">
+          <h3>Derecho Civil</h3>
+          <p>Contratos, daños y perjuicios, sucesiones y conflictos entre particulares.</p>
+        </div>
+        <div class="area">
+          <h3>Derecho Laboral</h3>
+          <p>Asesoramiento a trabajadores y empleadores, despidos, acuerdos y reclamaciones.</p>
+        </div>
+        <div class="area">
+          <h3>Derecho de Familia</h3>
+          <p>Divorcios, régimen de comunicación, cuota alimentaria y acuerdos familiares.</p>
+        </div>
+        <div class="area">
+          <h3>Derecho Comercial</h3>
+          <p>Constitución de sociedades, contratos comerciales y asesoramiento a empresas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor">
+      <h2>Contacto</h2>
+      <div class="linea-titulo"></div>
+      <div class="bloque-contacto">
+        <div class="contacto-item">
+          <div class="etiqueta">Teléfono</div>
+          <p>[Teléfono / WhatsApp]</p>
+        </div>
+        <div class="contacto-item">
+          <div class="etiqueta">Correo electrónico</div>
+          <p>[email@estudiojuridico.com]</p>
+        </div>
+        <div class="contacto-item">
+          <div class="etiqueta">Dirección</div>
+          <p>[Calle, número, ciudad, provincia]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>¿Necesitás asesoramiento legal?</h2>
+    <p>Comunicate con nosotros para realizar una consulta.</p>
+    <a class="boton" href="mailto:email@estudiojuridico.com">Solicitar consulta</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 <strong>[Nombre del Estudio Jurídico]</strong>. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
