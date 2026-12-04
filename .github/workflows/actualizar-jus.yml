@@ -1,0 +1,39 @@
+name: Actualizar valor del JUS
+
+# Corre todos los dias (11:00 UTC = 08:00 de Argentina) y revisa la tabla oficial
+# del Poder Judicial de Catamarca. Si aparece un valor nuevo (o un mes nuevo),
+# actualiza jus.json e index.html y hace commit. Si no hay cambios, no hace nada.
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Leer la fuente oficial y actualizar
+        run: python actualizar_jus.py
+
+      - name: Guardar los cambios si hubo
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add jus.json index.html
+            git commit -m "Actualizar valor del JUS"
+            git push
+          else
+            echo "Sin cambios: el valor del JUS sigue igual."
+          fi

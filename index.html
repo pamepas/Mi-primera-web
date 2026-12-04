@@ -234,18 +234,55 @@
 
     footer strong { color: var(--dorado-claro); }
 
+    .jus-caja {
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 4px solid var(--dorado);
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(11, 35, 65, 0.04);
+    }
+
+    .jus-valor {
+      font-size: 2.6rem;
+      color: var(--azul-oscuro);
+      line-height: 1.2;
+    }
+
+    .jus-desde {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--suave);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .jus-nota {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--suave);
+      font-size: 0.85rem;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .jus-nota a { color: var(--azul-claro); }
+
     @media (max-width: 600px) {
       header h1 { font-size: 2rem; }
       header { padding: 48px 20px; }
       section { padding: 44px 0; }
+      .jus-valor { font-size: 2rem; }
     }
   </style>
 </head>
 <body>
   <div class="barra-superior">
-    <span>📞 [Teléfono]</span>
-    <span>✉️ [email@estudiojuridico.com]</span>
-    <span>📍 [Dirección, Ciudad, Provincia]</span>
+    <span>📞 <a href="tel:+543834230993">383-4230993</a></span>
+    <span>✉️ <a href="mailto:juanavilaquintero797@gmail.com">juanavilaquintero797@gmail.com</a></span>
+    <span>📍 La Rioja N° 791, San Fernando del Valle de Catamarca, Catamarca</span>
   </div>
 
   <header>
@@ -261,13 +298,22 @@
       <div class="linea-titulo"></div>
       <div class="presentacion">
         <p>
-          En <strong>Estudio Jurídico JAAQ</strong> brindamos asesoramiento legal
-          integral, con un trato cercano, transparente y profesional. Nuestro compromiso es
-          acompañar a cada cliente con responsabilidad, confidencialidad y dedicación.
+          En <strong>Estudio Jurídico JAAQ</strong> brindamos asesoramiento legal integral
+          en San Fernando del Valle de Catamarca, con un trato cercano, transparente y
+          profesional.
         </p>
         <p>
-          [Agregá acá una breve descripción del estudio: años de trayectoria, valores,
-          enfoque de trabajo o qué los diferencia.]
+          El <strong>Estudio Jurídico JAAQ</strong> es un estudio unipersonal: el titular
+          atiende personalmente cada consulta y sigue de cerca cada expediente, sin
+          intermediarios. Eso permite un trato directo, conocer el caso en detalle y
+          mantener informado al cliente en cada etapa del proceso, con honorarios claros y
+          absoluta reserva sobre la información y la documentación que se nos confía.
+        </p>
+        <p>
+          Atendemos en San Fernando del Valle de Catamarca a particulares, comercios y
+          pequeñas empresas, con la misma dedicación tanto en una consulta puntual como en
+          un juicio de largo plazo. El compromiso es escuchar, explicar en lenguaje claro y
+          defender los intereses de cada cliente con responsabilidad y profesionalismo.
         </p>
       </div>
     </div>
@@ -300,20 +346,36 @@
 
   <section>
     <div class="contenedor">
+      <h2>Valor del JUS</h2>
+      <p class="subtitulo">Unidad arancelaria de la provincia de Catamarca</p>
+      <div class="jus-caja">
+        <div class="jus-valor" id="jus-valor">$133.065,50</div>
+        <div class="jus-desde">Vigente desde el <strong id="jus-desde">1 de noviembre de 2026</strong></div>
+        <p class="jus-nota">
+          Valor de 1 JUS fijado por la Corte de Justicia de Catamarca (Ley 5.724).
+          Se actualiza automáticamente todos los meses. Fuente:
+          <a href="https://juscatamarca.gob.ar/valores-h-jus/" target="_blank" rel="noopener">Poder Judicial de Catamarca</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion-blanca">
+    <div class="contenedor">
       <h2>Contacto</h2>
       <div class="linea-titulo"></div>
       <div class="bloque-contacto">
         <div class="contacto-item">
           <div class="etiqueta">Teléfono</div>
-          <p>[Teléfono / WhatsApp]</p>
+          <p><a href="tel:+543834230993">383-4230993</a></p>
         </div>
         <div class="contacto-item">
           <div class="etiqueta">Correo electrónico</div>
-          <p>[email@estudiojuridico.com]</p>
+          <p><a href="mailto:juanavilaquintero797@gmail.com">juanavilaquintero797@gmail.com</a></p>
         </div>
         <div class="contacto-item">
           <div class="etiqueta">Dirección</div>
-          <p>[Calle, número, ciudad, provincia]</p>
+          <p>La Rioja N° 791, San Fernando del Valle de Catamarca, Catamarca</p>
         </div>
       </div>
     </div>
@@ -322,11 +384,34 @@
   <section class="cta">
     <h2>¿Necesitás asesoramiento legal?</h2>
     <p>Comunicate con nosotros para realizar una consulta.</p>
-    <a class="boton" href="mailto:email@estudiojuridico.com">Solicitar consulta</a>
+    <a class="boton" href="mailto:juanavilaquintero797@gmail.com">Solicitar consulta</a>
   </section>
 
   <footer>
     <p>&copy; 2026 <strong>Estudio Jurídico JAAQ</strong>. Todos los derechos reservados.</p>
   </footer>
+
+  <script>
+    // Toma el valor del JUS desde jus.json (lo actualiza un proceso automático).
+    // Si el archivo no se puede leer, queda el valor escrito en el HTML.
+    (function () {
+      var pesos = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      fetch('jus.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || typeof d.valor !== 'number') return;
+          var v = document.getElementById('jus-valor');
+          if (v) v.textContent = '$' + pesos.format(d.valor);
+          var f = document.getElementById('jus-desde');
+          if (f && d.vigente_desde) {
+            var fecha = new Date(d.vigente_desde + 'T00:00:00');
+            if (!isNaN(fecha)) {
+              f.textContent = fecha.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
+            }
+          }
+        })
+        .catch(function () { /* queda el valor del HTML */ });
+    })();
+  </script>
 </body>
 </html>
