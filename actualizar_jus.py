@@ -138,6 +138,13 @@ def main() -> int:
         nuevo,
         count=1,
     )
+
+    # Montos calculados en JUS (consulta verbal = 1 JUS, escrita = 3 JUS, etc.)
+    nuevo = re.sub(
+        r'(<span class="monto" data-jus="([\d.]+)">)([^<]*)(</span>)',
+        lambda m: m.group(1) + formato_pesos(valor * float(m.group(2))) + m.group(4),
+        nuevo,
+    )
     cambio_html = nuevo != html_web
     if cambio_html:
         escribir_texto(INDEX, nuevo)

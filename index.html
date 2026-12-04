@@ -52,17 +52,20 @@
     }
 
     .logo {
-      width: 72px;
-      height: 72px;
-      border: 2px solid var(--dorado);
+      width: 116px;
+      height: 116px;
+      border: 3px solid var(--dorado);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
       color: var(--dorado);
-      margin-bottom: 20px;
-      font-family: Georgia, "Times New Roman", serif;
+      margin-bottom: 22px;
+    }
+
+    .logo svg {
+      width: 76px;
+      height: 76px;
     }
 
     header h1 {
@@ -72,10 +75,19 @@
       margin-bottom: 8px;
     }
 
+    header .titular {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--blanco);
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      text-transform: none;
+      margin-bottom: 6px;
+    }
+
     header p {
       font-family: Arial, Helvetica, sans-serif;
       color: var(--dorado-claro);
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       letter-spacing: 2px;
       text-transform: uppercase;
     }
@@ -259,6 +271,41 @@
       margin-top: 6px;
     }
 
+    .jus-tarifas {
+      margin-top: 22px;
+      border-top: 1px solid var(--borde);
+      padding-top: 18px;
+    }
+
+    .tarifa {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: baseline;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      color: var(--texto);
+      padding: 7px 0;
+    }
+
+    .tarifa + .tarifa { border-top: 1px dashed var(--borde); }
+
+    .tarifa .concepto { text-align: left; color: var(--suave); }
+
+    .tarifa .unidades {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--dorado);
+      font-weight: bold;
+    }
+
+    .tarifa .monto {
+      font-weight: bold;
+      color: var(--azul-oscuro);
+      white-space: nowrap;
+    }
+
     .jus-nota {
       font-family: Arial, Helvetica, sans-serif;
       color: var(--suave);
@@ -286,8 +333,23 @@
   </div>
 
   <header>
-    <div class="logo">⚖</div>
+    <div class="logo">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6"
+           stroke-linecap="round" stroke-linejoin="round" role="img"
+           aria-label="Balanza de la justicia">
+        <circle cx="32" cy="8" r="2.6" fill="currentColor" stroke="none"/>
+        <path d="M32 12 V52"/>
+        <path d="M11 20 H53"/>
+        <path d="M11 20 V26"/>
+        <path d="M53 20 V26"/>
+        <path d="M3 26 Q11 38 19 26"/>
+        <path d="M45 26 Q53 38 61 26"/>
+        <path d="M20 52 H44"/>
+        <path d="M25 46 H39"/>
+      </svg>
+    </div>
     <h1>Estudio Jurídico JAAQ</h1>
+    <p class="titular">Dr. Juan Alberto Ávila Quintero · Matrícula Profesional N° 2731</p>
     <p>Asesoramiento legal con compromiso y profesionalismo</p>
     <div class="linea-dorada"></div>
   </header>
@@ -303,11 +365,12 @@
           profesional.
         </p>
         <p>
-          El <strong>Estudio Jurídico JAAQ</strong> es un estudio unipersonal: el titular
-          atiende personalmente cada consulta y sigue de cerca cada expediente, sin
-          intermediarios. Eso permite un trato directo, conocer el caso en detalle y
-          mantener informado al cliente en cada etapa del proceso, con honorarios claros y
-          absoluta reserva sobre la información y la documentación que se nos confía.
+          El <strong>Estudio Jurídico JAAQ</strong> es un estudio unipersonal: el
+          Dr. Juan Alberto Ávila Quintero atiende personalmente cada consulta y sigue de
+          cerca cada expediente, sin intermediarios. Eso permite un trato directo, conocer
+          el caso en detalle y mantener informado al cliente en cada etapa del proceso, con
+          honorarios claros y absoluta reserva sobre la información y la documentación que
+          se nos confía.
         </p>
         <p>
           Atendemos en San Fernando del Valle de Catamarca a particulares, comercios y
@@ -351,9 +414,22 @@
       <div class="jus-caja">
         <div class="jus-valor" id="jus-valor">$133.065,50</div>
         <div class="jus-desde">Vigente desde el <strong id="jus-desde">1 de noviembre de 2026</strong></div>
+        <div class="jus-tarifas">
+          <div class="tarifa">
+            <span class="concepto">Consulta verbal</span>
+            <span class="unidades">1 JUS</span>
+            <span class="monto" data-jus="1">$133.065,50</span>
+          </div>
+          <div class="tarifa">
+            <span class="concepto">Consulta escrita</span>
+            <span class="unidades">3 JUS</span>
+            <span class="monto" data-jus="3">$399.196,50</span>
+          </div>
+        </div>
         <p class="jus-nota">
-          Valor de 1 JUS fijado por la Corte de Justicia de Catamarca (Ley 5.724).
-          Se actualiza automáticamente todos los meses. Fuente:
+          Mínimos fijados por el Colegio de Abogados de Catamarca. El valor de 1 JUS lo
+          establece la Corte de Justicia (Ley 5.724) y se actualiza automáticamente todos
+          los meses. Fuente:
           <a href="https://juscatamarca.gob.ar/valores-h-jus/" target="_blank" rel="noopener">Poder Judicial de Catamarca</a>.
         </p>
       </div>
@@ -388,12 +464,13 @@
   </section>
 
   <footer>
+    <p>Dr. Juan Alberto Ávila Quintero · M.P. N° 2731</p>
     <p>&copy; 2026 <strong>Estudio Jurídico JAAQ</strong>. Todos los derechos reservados.</p>
   </footer>
 
   <script>
     // Toma el valor del JUS desde jus.json (lo actualiza un proceso automático).
-    // Si el archivo no se puede leer, queda el valor escrito en el HTML.
+    // Si el archivo no se puede leer, quedan los valores escritos en el HTML.
     (function () {
       var pesos = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       fetch('jus.json', { cache: 'no-store' })
@@ -409,8 +486,13 @@
               f.textContent = fecha.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
             }
           }
+          var montos = document.querySelectorAll('.monto[data-jus]');
+          for (var i = 0; i < montos.length; i++) {
+            var factor = parseFloat(montos[i].getAttribute('data-jus'));
+            if (!isNaN(factor)) montos[i].textContent = '$' + pesos.format(d.valor * factor);
+          }
         })
-        .catch(function () { /* queda el valor del HTML */ });
+        .catch(function () { /* quedan los valores del HTML */ });
     })();
   </script>
 </body>
