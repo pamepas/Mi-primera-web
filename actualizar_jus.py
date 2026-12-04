@@ -80,6 +80,17 @@ def extraer_valor(html: str):
     return filas[-1]
 
 
+def leer_texto(ruta: Path) -> str:
+    """Lee respetando los saltos de linea del archivo (CRLF en Windows, LF en Linux)."""
+    with open(ruta, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def escribir_texto(ruta: Path, texto: str) -> None:
+    with open(ruta, "w", encoding="utf-8", newline="") as f:
+        f.write(texto)
+
+
 def main() -> int:
     try:
         html = bajar_pagina()
@@ -106,17 +117,15 @@ def main() -> int:
     anterior = None
     if JUS_JSON.exists():
         try:
-            anterior = json.loads(JUS_JSON.read_text(encoding="utf-8"))
+            anterior = json.loads(leer_texto(JUS_JSON))
         except json.JSONDecodeError:
             anterior = None
 
-    JUS_JSON.write_text(
-        json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    escribir_texto(JUS_JSON, json.dumps(datos, ensure_ascii=False, indent=2) + "\n")
 
     texto_valor = formato_pesos(valor)
     texto_fecha = formato_fecha(vigente_desde)
-    html_web = INDEX.read_text(encoding="utf-8", newline="")
+    html_web = leer_texto(INDEX)
     nuevo = re.sub(
         r'(<div class="jus-valor" id="jus-valor">)([^<]*)(</div>)',
         lambda m: m.group(1) + texto_valor + m.group(3),
@@ -131,7 +140,7 @@ def main() -> int:
     )
     cambio_html = nuevo != html_web
     if cambio_html:
-        INDEX.write_text(nuevo, encoding="utf-8", newline="")
+        escribir_texto(INDEX, nuevo)
 
     cambio = not anterior or anterior.get("valor") != datos["valor"] or anterior.get(
         "vigente_desde"
